@@ -1,0 +1,165 @@
+{
+  "_id": "amazon_review_scraper",
+  "startUrl": [
+    "https://www.amazon.com/s?k=[YOUR_KEYWORD]&page=[1-3]"
+  ],
+  "selectors": [
+    {
+      "id": "product_link",
+      "parentSelectors": ["_root"],
+      "type": "SelectorLink",
+      "selector": "div.s-main-slot div[data-component-type='s-search-result'] h2 a.a-link-normal",
+      "multiple": true,
+      "delay": 2000
+    },
+    {
+      "id": "product_title",
+      "parentSelectors": ["product_link"],
+      "type": "SelectorText",
+      "selector": "span#productTitle",
+      "multiple": false,
+      "delay": 0,
+      "regex": ""
+    },
+    {
+      "id": "product_asin",
+      "parentSelectors": ["product_link"],
+      "type": "SelectorText",
+      "selector": "div#averageCustomerReviews",
+      "multiple": false,
+      "delay": 0,
+      "regex": "",
+      "extractAttribute": "data-asin"
+    },
+    {
+      "id": "product_price",
+      "parentSelectors": ["product_link"],
+      "type": "SelectorText",
+      "selector": "span.a-price span.a-offscreen",
+      "multiple": false,
+      "delay": 0,
+      "regex": ""
+    },
+    {
+      "id": "product_rating",
+      "parentSelectors": ["product_link"],
+      "type": "SelectorText",
+      "selector": "span[data-hook='rating-out-of-text']",
+      "multiple": false,
+      "delay": 0,
+      "regex": ""
+    },
+    {
+      "id": "total_reviews_count",
+      "parentSelectors": ["product_link"],
+      "type": "SelectorText",
+      "selector": "div[data-hook='total-review-count'] span",
+      "multiple": false,
+      "delay": 0,
+      "regex": ""
+    },
+    {
+      "id": "all_reviews_link",
+      "parentSelectors": ["product_link"],
+      "type": "SelectorLink",
+      "selector": "a[data-hook='see-all-reviews-link-foot']",
+      "multiple": false,
+      "delay": 2000
+    },
+    {
+      "id": "critical_reviews_filter",
+      "parentSelectors": ["all_reviews_link"],
+      "type": "SelectorLink",
+      "selector": "a[href*='filterByStar=critical'], li.a-dropdown-item a[href*='critical']",
+      "multiple": false,
+      "delay": 2000
+    },
+    {
+      "id": "review_pagination",
+      "parentSelectors": ["critical_reviews_filter"],
+      "type": "SelectorLink",
+      "selector": "li.a-last a",
+      "multiple": false,
+      "delay": 3000
+    },
+    {
+      "id": "review_item",
+      "parentSelectors": ["critical_reviews_filter", "review_pagination"],
+      "type": "SelectorElement",
+      "selector": "div[data-hook='review']",
+      "multiple": true,
+      "delay": 0
+    },
+    {
+      "id": "reviewer_name",
+      "parentSelectors": ["review_item"],
+      "type": "SelectorText",
+      "selector": "span.a-profile-name",
+      "multiple": false,
+      "delay": 0,
+      "regex": ""
+    },
+    {
+      "id": "review_star",
+      "parentSelectors": ["review_item"],
+      "type": "SelectorText",
+      "selector": "i[data-hook='review-star-rating'] span.a-icon-alt, i[data-hook='cmps-review-star-rating'] span.a-icon-alt",
+      "multiple": false,
+      "delay": 0,
+      "regex": "([0-9.]+)"
+    },
+    {
+      "id": "review_title",
+      "parentSelectors": ["review_item"],
+      "type": "SelectorText",
+      "selector": "a[data-hook='review-title'] span:not(.a-icon-alt), span[data-hook='review-title'] span:not(.a-icon-alt)",
+      "multiple": false,
+      "delay": 0,
+      "regex": ""
+    },
+    {
+      "id": "review_date",
+      "parentSelectors": ["review_item"],
+      "type": "SelectorText",
+      "selector": "span[data-hook='review-date']",
+      "multiple": false,
+      "delay": 0,
+      "regex": ""
+    },
+    {
+      "id": "review_verified",
+      "parentSelectors": ["review_item"],
+      "type": "SelectorText",
+      "selector": "span[data-hook='avp-badge']",
+      "multiple": false,
+      "delay": 0,
+      "regex": ""
+    },
+    {
+      "id": "review_content",
+      "parentSelectors": ["review_item"],
+      "type": "SelectorText",
+      "selector": "span[data-hook='review-body'] span",
+      "multiple": false,
+      "delay": 0,
+      "regex": ""
+    },
+    {
+      "id": "review_helpful_count",
+      "parentSelectors": ["review_item"],
+      "type": "SelectorText",
+      "selector": "span[data-hook='helpful-vote-statement']",
+      "multiple": false,
+      "delay": 0,
+      "regex": "([0-9,]+)"
+    },
+    {
+      "id": "review_images",
+      "parentSelectors": ["review_item"],
+      "type": "SelectorImage",
+      "selector": "div[data-hook='review-image-tile-section'] img",
+      "multiple": true,
+      "delay": 0
+    }
+  ]
+}
