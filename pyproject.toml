@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "wechat-auto-publish-agent"
+version = "0.1.0"
+description = "微信公众号自动发布智能体"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "requests>=2.31.0",
+    "markdown>=3.5",
+    "python-dotenv>=1.0.0",
+    "click>=8.1.0",
+    "openai>=1.0.0",
+    "Pillow>=10.0.0",
+]
+
+[project.scripts]
+wechat-agent = "wechat_agent.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["wechat_agent*"]
